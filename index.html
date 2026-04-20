@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>jQuery AJAX Example</title>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+</head>
+
+<body>
+    <h2>The jQuery AJAX</h2>
+    <p id="demo">Let AJAX change this text.</p>
+    <button type="button" id="changeBtn">Change Content</button>
+
+    <script>
+        $(document).ready(function () {
+
+            $("#changeBtn").click(function () {
+
+                $.ajax({
+                    // URL yang akan diakses
+                    url: "ajax_info.txt",
+
+                    // Metode HTTP yang digunakan
+                    type: "GET",
+
+                    // Data yang dikirim ke server
+                    data: {
+                        id: 123,
+                        name: "John"
+                    },
+
+                    // Tipe data dari server
+                    dataType: "html",
+
+                    // Timeout (5 detik)
+                    timeout: 5000,
+
+                    // Jika berhasil
+                    success: function (result) {
+                        $("#demo").html(result);
+                    },
+
+                    // Jika gagal
+                    error: function (xhr, status, error) {
+                        $("#demo").html("Error: " + error);
+                    },
+
+                    // Selalu dijalankan
+                    complete: function (xhr, status) {
+                        console.log("Request completed with status: " + status);
+                    }
+                });
+
+            });
+
+        });
+    </script>
+</body>
+</html>
